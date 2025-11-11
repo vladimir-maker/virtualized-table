@@ -1,0 +1,15 @@
+@use "../../styles/variables" as v;
+
+.table-container {
+  display: flex;
+  min-width: 100%;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid v.$color-table-border;
+  border-radius: 4px;
+}
+
+.body-container {
+  height: 500px;
+  width: 100%;
+}

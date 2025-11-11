@@ -1,0 +1,15 @@
+@use "../../../styles/variables" as v;
+
+.error-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-message {
+  color: v.$color-danger;
+  font-weight: 500;
+  font-size: 1.1rem;
+}

@@ -1,0 +1,111 @@
+@use "../../styles/variables" as v;
+.drawerWrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 600px;
+  max-width: 90%;
+  height: 100%;
+  padding: 24px;
+  background-color: v.$color-text-light;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+
+  @media (max-width: 768px) {
+    width: 90%;
+  }
+}
+
+.closeButton {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:hover {
+    color: v.$input-color;
+  }
+  &:focus {
+    outline: 2px solid v.$color-secondary;
+  }
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.description {
+  color: v.$input-color;
+  margin-bottom: 8px;
+}
+
+.product-info {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ai-summary {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid v.$color-table-border;
+  border-radius: 8px;
+  background-color: v.$color-background-light;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-content {
+  white-space: pre-wrap;
+  position: relative;
+  height: 450px;
+  overflow: auto;
+  min-height: 100px;
+}
+
+.generateButton {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background-color: v.$color-primary;
+  color: v.$color-text-light;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: v.$color-primary-hover;
+  }
+  &:disabled {
+    background-color: v.$color-table-border;
+    cursor: not-allowed;
+    color: v.$input-color;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: v.$color-black;
+  margin-left: 2px;
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
